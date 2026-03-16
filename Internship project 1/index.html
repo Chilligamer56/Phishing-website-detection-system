@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Phishing Website Detector</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Modern professional font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: "Inter", system-ui, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at top left, #0f1c2d, #020617);
+            color: #e5e7eb;
+        }
+
+        /* ---------- MAIN CARD ---------- */
+        .card {
+            width: 400px;
+            padding: 38px;
+            border-radius: 30px;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(22px);
+            box-shadow:
+                0 0 0 1px rgba(255,255,255,0.06),
+                0 45px 120px rgba(0,0,0,0.7);
+        }
+
+        /* ---------- HEADER ---------- */
+        h1 {
+            margin: 0;
+            font-size: 23px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .accent {
+            width: 8px;
+            height: 28px;
+            border-radius: 999px;
+            background: linear-gradient(180deg, #38bdf8, #22c55e);
+        }
+
+        .subtitle {
+            margin-top: 6px;
+            font-size: 13px;
+            color: #9ca3af;
+            margin-bottom: 24px;
+        }
+
+        /* ---------- SHIELD ---------- */
+        .shield {
+            width: 64px;
+            height: 64px;
+            margin: 18px auto 26px;
+            border-radius: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            animation: pulse 2.6s infinite;
+        }
+
+        .safe {
+            background: rgba(34,197,94,0.2);
+            color: #22c55e;
+        }
+
+        .warning {
+            background: rgba(250,204,21,0.2);
+            color: #facc15;
+        }
+
+        .danger {
+            background: rgba(239,68,68,0.2);
+            color: #ef4444;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 currentColor; }
+            70% { box-shadow: 0 0 0 16px transparent; }
+            100% { box-shadow: 0 0 0 0 transparent; }
+        }
+
+        /* ---------- FORM ---------- */
+        input {
+            width: 100%;
+            padding: 16px 18px;
+            border-radius: 20px;
+            border: none;
+            background: rgba(255,255,255,0.1);
+            color: #ffffff;
+            font-size: 14.5px;
+            outline: none;
+            margin-bottom: 18px;
+        }
+
+        input::placeholder {
+            color: #94a3b8;
+        }
+
+        button {
+            width: 100%;
+            padding: 16px;
+            border-radius: 22px;
+            border: none;
+            background: linear-gradient(90deg, #22c55e, #4ade80);
+            color: #022c22;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-bottom: 26px;
+        }
+
+        /* ---------- STATUS (BIG & ROUNDED) ---------- */
+        .status {
+            text-align: center;
+            font-weight: 700;
+            font-size: 18px;
+            padding: 16px 18px;
+            margin-bottom: 20px;
+            border-radius: 26px;
+            letter-spacing: 0.3px;
+            box-shadow:
+                0 10px 28px rgba(0,0,0,0.35),
+                inset 0 0 0 1px rgba(255,255,255,0.08);
+        }
+
+        .status.safe {
+            color: #22c55e;
+            background: rgba(34,197,94,0.22);
+            border: 1px solid rgba(34,197,94,0.35);
+        }
+
+        .status.warning {
+            color: #facc15;
+            background: rgba(250,204,21,0.22);
+            border: 1px solid rgba(250,204,21,0.35);
+        }
+
+        .status.danger {
+            color: #ef4444;
+            background: rgba(239,68,68,0.22);
+            border: 1px solid rgba(239,68,68,0.35);
+        }
+
+        /* ---------- METER ---------- */
+        .meter-label {
+            font-size: 12px;
+            color: #9ca3af;
+            margin-bottom: 8px;
+        }
+
+        .meter {
+            height: 16px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 999px;
+            overflow: hidden;
+            margin-bottom: 14px;
+        }
+
+        .meter-fill {
+            height: 100%;
+            min-width: 8%;
+            background: linear-gradient(
+                90deg,
+                #22c55e,
+                #facc15,
+                #ef4444
+            );
+            transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* ---------- TEXT ---------- */
+        .explain {
+            font-size: 13px;
+            line-height: 1.55;
+            color: #cbd5f5;
+        }
+
+        footer {
+            margin-top: 26px;
+            font-size: 11px;
+            text-align: center;
+            color: #64748b;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <h1>
+        <div class="accent"></div>
+        Phishing Website Detector
+    </h1>
+
+    <div class="subtitle">
+        Machine-learning based URL risk analysis
+    </div>
+
+    {% if result %}
+        <div class="shield
+            {% if result.risk >= 70 %}danger
+            {% elif result.risk >= 30 %}warning
+            {% else %}safe{% endif %}
+        ">
+            🛡️
+        </div>
+    {% endif %}
+
+    <form method="POST">
+        <input
+            type="text"
+            name="url"
+            placeholder="https://example.com"
+            value="{{ url if url else '' }}"
+            required
+        >
+        <button type="submit">Analyze URL</button>
+    </form>
+
+    {% if result %}
+
+        <div class="status
+            {% if result.risk >= 70 %}danger
+            {% elif result.risk >= 30 %}warning
+            {% else %}safe{% endif %}
+        ">
+            {% if result.risk >= 70 %}
+                🚨 Phishing Website Detected
+            {% elif result.risk >= 30 %}
+                ⚠️ Suspicious Website
+            {% else %}
+                ✅ Legitimate Website
+            {% endif %}
+        </div>
+
+        <div class="meter-label">
+            Threat Severity Indicator
+        </div>
+
+        <div class="meter">
+            <div class="meter-fill" style="width: {{ result.risk }}%;"></div>
+        </div>
+
+        <div class="explain">
+            Threat Score: {{ result.risk }} / 100<br>
+            {% if result.risk >= 70 %}
+                Strong indicators of phishing behavior detected.
+            {% elif result.risk >= 30 %}
+                Some suspicious patterns found — caution advised.
+            {% else %}
+                No significant phishing indicators found.
+            {% endif %}
+        </div>
+
+    {% endif %}
+
+    <footer>
+        INTERNSHIP PROJECT • CYBER SECURITY
+    </footer>
+
+</div>
+
+</body>
+</html>

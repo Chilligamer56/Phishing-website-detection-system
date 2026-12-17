@@ -1,280 +1,119 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Phishing Website Detector</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <!-- Modern professional font -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-    <style>
-        * {
-            box-sizing: border-box;
-            font-family: "Inter", system-ui, sans-serif;
-        }
-
-        body {
-            margin: 0;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: radial-gradient(circle at top left, #0f1c2d, #020617);
-            color: #e5e7eb;
-        }
-
-        /* ---------- MAIN CARD ---------- */
-        .card {
-            width: 400px;
-            padding: 38px;
-            border-radius: 30px;
-            background: rgba(15, 23, 42, 0.8);
-            backdrop-filter: blur(22px);
-            box-shadow:
-                0 0 0 1px rgba(255,255,255,0.06),
-                0 45px 120px rgba(0,0,0,0.7);
-        }
-
-        /* ---------- HEADER ---------- */
-        h1 {
-            margin: 0;
-            font-size: 23px;
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .accent {
-            width: 8px;
-            height: 28px;
-            border-radius: 999px;
-            background: linear-gradient(180deg, #38bdf8, #22c55e);
-        }
-
-        .subtitle {
-            margin-top: 6px;
-            font-size: 13px;
-            color: #9ca3af;
-            margin-bottom: 24px;
-        }
-
-        /* ---------- SHIELD ---------- */
-        .shield {
-            width: 64px;
-            height: 64px;
-            margin: 18px auto 26px;
-            border-radius: 22px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 30px;
-            animation: pulse 2.6s infinite;
-        }
-
-        .safe {
-            background: rgba(34,197,94,0.2);
-            color: #22c55e;
-        }
-
-        .warning {
-            background: rgba(250,204,21,0.2);
-            color: #facc15;
-        }
-
-        .danger {
-            background: rgba(239,68,68,0.2);
-            color: #ef4444;
-        }
-
-        @keyframes pulse {
-            0% { box-shadow: 0 0 0 0 currentColor; }
-            70% { box-shadow: 0 0 0 16px transparent; }
-            100% { box-shadow: 0 0 0 0 transparent; }
-        }
-
-        /* ---------- FORM ---------- */
-        input {
-            width: 100%;
-            padding: 16px 18px;
-            border-radius: 20px;
-            border: none;
-            background: rgba(255,255,255,0.1);
-            color: #ffffff;
-            font-size: 14.5px;
-            outline: none;
-            margin-bottom: 18px;
-        }
-
-        input::placeholder {
-            color: #94a3b8;
-        }
-
-        button {
-            width: 100%;
-            padding: 16px;
-            border-radius: 22px;
-            border: none;
-            background: linear-gradient(90deg, #22c55e, #4ade80);
-            color: #022c22;
-            font-size: 15px;
-            font-weight: 700;
-            cursor: pointer;
-            margin-bottom: 26px;
-        }
-
-        /* ---------- STATUS (BIG & ROUNDED) ---------- */
-        .status {
-            text-align: center;
-            font-weight: 700;
-            font-size: 18px;
-            padding: 16px 18px;
-            margin-bottom: 20px;
-            border-radius: 26px;
-            letter-spacing: 0.3px;
-            box-shadow:
-                0 10px 28px rgba(0,0,0,0.35),
-                inset 0 0 0 1px rgba(255,255,255,0.08);
-        }
-
-        .status.safe {
-            color: #22c55e;
-            background: rgba(34,197,94,0.22);
-            border: 1px solid rgba(34,197,94,0.35);
-        }
-
-        .status.warning {
-            color: #facc15;
-            background: rgba(250,204,21,0.22);
-            border: 1px solid rgba(250,204,21,0.35);
-        }
-
-        .status.danger {
-            color: #ef4444;
-            background: rgba(239,68,68,0.22);
-            border: 1px solid rgba(239,68,68,0.35);
-        }
-
-        /* ---------- METER ---------- */
-        .meter-label {
-            font-size: 12px;
-            color: #9ca3af;
-            margin-bottom: 8px;
-        }
-
-        .meter {
-            height: 16px;
-            background: rgba(255,255,255,0.15);
-            border-radius: 999px;
-            overflow: hidden;
-            margin-bottom: 14px;
-        }
-
-        .meter-fill {
-            height: 100%;
-            min-width: 8%;
-            background: linear-gradient(
-                90deg,
-                #22c55e,
-                #facc15,
-                #ef4444
-            );
-            transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        /* ---------- TEXT ---------- */
-        .explain {
-            font-size: 13px;
-            line-height: 1.55;
-            color: #cbd5f5;
-        }
-
-        footer {
-            margin-top: 26px;
-            font-size: 11px;
-            text-align: center;
-            color: #64748b;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Learn to spot online scams and practise safer digital habits.">
+  <title>CyberSaathi | Stay Safe Online</title>
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-
-<div class="card">
-
-    <h1>
-        <div class="accent"></div>
-        Phishing Website Detector
-    </h1>
-
-    <div class="subtitle">
-        Machine-learning based URL risk analysis
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="CyberSaathi home">
+      <span class="brand-mark" aria-hidden="true">🛡</span>
+      <span>Cyber<span class="accent">Saathi</span><small>SAFETY STARTS WITH AWARENESS</small></span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="#scams" data-i18n="navScams">Know the Scams</a>
+      <a href="#habits" data-i18n="navHabits">Safety Habits</a>
+      <a href="#quiz" data-i18n="navQuiz">Quick Quiz</a>
+      <a href="#help" data-i18n="navHelp">Get Help</a>
+    </nav>
+    <div class="access-tools">
+      <label class="sr-only" for="language">Language</label>
+      <select id="language" aria-label="Choose language">
+        <option value="en">English</option>
+        <option value="kn">ಕನ್ನಡ</option>
+      </select>
+      <button id="textSize" class="icon-btn" type="button" aria-label="Increase text size" title="Increase text size">A+</button>
     </div>
+  </header>
 
-    {% if result %}
-        <div class="shield
-            {% if result.risk >= 70 %}danger
-            {% elif result.risk >= 30 %}warning
-            {% else %}safe{% endif %}
-        ">
-            🛡️
+  <main id="main">
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <div class="eyebrow"><span class="pulse"></span><span data-i18n="eyebrow">YOUR EVERYDAY DIGITAL SAFETY GUIDE</span></div>
+        <h1 data-i18n="heroTitle">Pause. Check.<br><span class="gradient-text">Stay protected.</span></h1>
+        <p class="hero-copy" data-i18n="heroCopy">Learn how to spot online scams, protect your personal information, and use digital payments with confidence.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#scams" data-i18n="explore">Explore common scams <span aria-hidden="true">↗</span></a>
+          <a class="btn btn-secondary" href="#quiz" data-i18n="test">Test your knowledge</a>
         </div>
-    {% endif %}
-
-    <form method="POST">
-        <input
-            type="text"
-            name="url"
-            placeholder="https://example.com"
-            value="{{ url if url else '' }}"
-            required
-        >
-        <button type="submit">Analyze URL</button>
-    </form>
-
-    {% if result %}
-
-        <div class="status
-            {% if result.risk >= 70 %}danger
-            {% elif result.risk >= 30 %}warning
-            {% else %}safe{% endif %}
-        ">
-            {% if result.risk >= 70 %}
-                🚨 Phishing Website Detected
-            {% elif result.risk >= 30 %}
-                ⚠️ Suspicious Website
-            {% else %}
-                ✅ Legitimate Website
-            {% endif %}
+        <div class="hero-note"><span class="note-icon">✓</span><span data-i18n="heroNote">Simple lessons for students, families, and senior citizens.</span></div>
+      </div>
+      <div class="hero-art" aria-label="Illustration of a digital shield protecting a phone" role="img">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="floating-chip chip-top"><span>●</span> PRIVACY PROTECTED</div>
+        <div class="shield">
+          <div class="shield-inner"><span class="shield-check">✓</span><div class="shield-lock">▣</div></div>
         </div>
+        <div class="floating-chip chip-bottom"><span class="green-dot"></span> YOU'RE IN CONTROL</div>
+        <div class="spark spark-one">✦</div><div class="spark spark-two">✧</div>
+      </div>
+    </section>
 
-        <div class="meter-label">
-            Threat Severity Indicator
+    <section class="stats-row" aria-label="Key safety reminders">
+      <div class="stat"><span class="stat-icon cyan">⌁</span><div><strong>Think before you click</strong><small>Check links and senders</small></div></div>
+      <div class="stat"><span class="stat-icon violet">♙</span><div><strong>Keep secrets private</strong><small>Never share OTPs or PINs</small></div></div>
+      <div class="stat"><span class="stat-icon green">◈</span><div><strong>Verify before paying</strong><small>Urgency is a warning sign</small></div></div>
+    </section>
+
+    <section class="section" id="scams">
+      <div class="section-heading">
+        <div><p class="eyebrow">KNOW THE WARNING SIGNS</p><h2 data-i18n="scamsTitle">Scams to watch out for</h2></div>
+        <p data-i18n="scamsIntro">Fraudsters often use urgency, fear, or tempting offers. Learn the common tricks before they reach you.</p>
+      </div>
+      <div class="scam-grid">
+        <article class="scam-card"><div class="card-icon pink">✉</div><span class="tag">MESSAGES & EMAIL</span><h3>Phishing links</h3><p>Fake messages pretend to come from banks, delivery companies, or trusted services to steal your details.</p><button class="learn-btn" data-scam="phishing">Spot the signs <span>↗</span></button></article>
+        <article class="scam-card"><div class="card-icon blue">₹</div><span class="tag">DIGITAL PAYMENTS</span><h3>UPI & QR fraud</h3><p>Scammers may ask you to scan a QR code or enter your UPI PIN to “receive” money. A PIN authorizes a payment.</p><button class="learn-btn" data-scam="upi">Spot the signs <span>↗</span></button></article>
+        <article class="scam-card"><div class="card-icon orange">☎</div><span class="tag">CALLS & IMPOSTERS</span><h3>Fake support calls</h3><p>A caller may pretend to be from a bank, police, or customer care and pressure you to reveal sensitive details.</p><button class="learn-btn" data-scam="support">Spot the signs <span>↗</span></button></article>
+        <article class="scam-card"><div class="card-icon violet-bg">✦</div><span class="tag">OFFERS & OPPORTUNITIES</span><h3>Fake jobs & prizes</h3><p>Unexpected rewards or jobs asking for advance fees or personal information can be traps.</p><button class="learn-btn" data-scam="offers">Spot the signs <span>↗</span></button></article>
+      </div>
+      <div id="scamDetails" class="details-panel" hidden aria-live="polite"></div>
+    </section>
+
+    <section class="habits-section" id="habits">
+      <div class="habits-copy"><p class="eyebrow">SMALL HABITS, STRONGER SECURITY</p><h2 data-i18n="habitsTitle">Your safety checklist</h2><p data-i18n="habitsIntro">A few simple habits can make it much harder for scammers to trick you.</p>
+        <ul class="check-list">
+          <li><span>✓</span><div><strong>Keep OTPs and PINs to yourself</strong><small>Real bank staff will not ask you to share them.</small></div></li>
+          <li><span>✓</span><div><strong>Verify the person and the link</strong><small>Use an official app or website you open yourself.</small></div></li>
+          <li><span>✓</span><div><strong>Turn on two-factor authentication</strong><small>Add an extra layer of protection to important accounts.</small></div></li>
+          <li><span>✓</span><div><strong>Pause when someone creates urgency</strong><small>Call a trusted person before acting on a scary request.</small></div></li>
+        </ul>
+      </div>
+      <div class="remember-card"><div class="remember-top"><span class="remember-icon">!</span><span>REMEMBER THIS</span></div><h3 data-i18n="rememberTitle">You don't need to rush.</h3><p data-i18n="rememberCopy">A genuine service will let you verify a request. Stop, check through an official channel, and ask someone you trust if you're unsure.</p><div class="remember-line"></div><div class="remember-foot"><span class="mini-shield">🛡</span> <span>CyberSaathi safety reminder</span></div></div>
+    </section>
+
+    <section class="quiz-section section" id="quiz">
+      <div class="quiz-intro"><p class="eyebrow">LEARN BY DOING</p><h2 data-i18n="quizTitle">Would you spot the scam?</h2><p data-i18n="quizIntro">Try this quick quiz. Choose an answer to learn why it's safe—or risky.</p><div class="quiz-progress"><div id="progressFill"></div></div><small id="progressText">Question 1 of 3</small></div>
+      <div class="quiz-card">
+        <div class="quiz-card-top"><span class="quiz-label">QUICK QUIZ</span><span id="questionNumber">01 / 03</span></div>
+        <h3 id="questionText">A caller says your bank account will be blocked unless you share an OTP. What should you do?</h3>
+        <div id="answerOptions" class="answer-options">
+          <button class="answer-option" data-answer="0"><span class="option-letter">A</span> Share it quickly to protect your account</button>
+          <button class="answer-option" data-answer="1"><span class="option-letter">B</span> Hang up and contact your bank using its official number</button>
+          <button class="answer-option" data-answer="2"><span class="option-letter">C</span> Ask the caller to send another message</button>
         </div>
+        <div id="quizFeedback" class="quiz-feedback" hidden aria-live="polite"></div>
+        <div class="quiz-footer"><span id="scoreText">Score: 0</span><button id="nextQuestion" class="btn btn-primary" disabled>Next question →</button></div>
+      </div>
+    </section>
 
-        <div class="meter">
-            <div class="meter-fill" style="width: {{ result.risk }}%;"></div>
-        </div>
+    <section class="help-section" id="help">
+      <div class="help-copy"><p class="eyebrow">IF SOMETHING FEELS WRONG</p><h2 data-i18n="helpTitle">Act quickly. Get trusted help.</h2><p data-i18n="helpIntro">If you think you've been scammed, don't panic or hide it. Quick action can help limit further harm.</p>
+        <ol class="help-steps"><li><span>01</span>Contact your bank or payment provider using official contact details.</li><li><span>02</span>Save messages, transaction references, phone numbers, and screenshots.</li><li><span>03</span>In India, call <strong>1930</strong> for cyber financial fraud assistance and report at the official portal.</li></ol>
+        <a class="btn btn-primary" href="https://www.cybercrime.gov.in/" target="_blank" rel="noopener noreferrer">Open official cybercrime portal ↗</a>
+        <p class="small-note">For immediate danger or a separate emergency, contact the appropriate local emergency service.</p>
+      </div>
+      <div class="helpline-card"><div class="helpline-symbol">☎</div><p>INDIA · CYBER FINANCIAL FRAUD</p><strong>1930</strong><span>Helpline number</span><div class="helpline-divider"></div><p class="helpline-disclaimer">Use official channels. Never pay someone who promises to recover your money for a fee.</p></div>
+    </section>
 
-        <div class="explain">
-            Threat Score: {{ result.risk }} / 100<br>
-            {% if result.risk >= 70 %}
-                Strong indicators of phishing behavior detected.
-            {% elif result.risk >= 30 %}
-                Some suspicious patterns found — caution advised.
-            {% else %}
-                No significant phishing indicators found.
-            {% endif %}
-        </div>
+    <section class="closing-banner"><div class="closing-icon">🛡</div><div><h2 data-i18n="closingTitle">Make safety your daily habit.</h2><p data-i18n="closingCopy">Pause before you click. Verify before you pay. Ask for help when unsure.</p></div><a href="#home" class="back-top">Back to top ↑</a></section>
+  </main>
+  <footer><a class="brand footer-brand" href="#home"><span class="brand-mark">🛡</span><span>Cyber<span class="accent">Saathi</span><small>SAFETY STARTS WITH AWARENESS</small></span></a><p>Educational project · Stay alert, stay safe.</p><p class="footer-note">This website is for awareness and education. It does not collect or submit reports.</p></footer>
 
-    {% endif %}
-
-    <footer>
-        INTERNSHIP PROJECT • CYBER SECURITY
-    </footer>
-
-</div>
-
+  <dialog id="scamDialog" class="scam-dialog"><button class="dialog-close" id="closeDialog" aria-label="Close">×</button><p class="eyebrow">SCAM SPOTLIGHT</p><h2 id="dialogTitle">Phishing links</h2><p id="dialogBody"></p><h3>What to do</h3><ul id="dialogTips"></ul><button id="dialogDone" class="btn btn-primary">Got it</button></dialog>
+  <script src="script.js"></script>
 </body>
 </html>
